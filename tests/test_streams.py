@@ -1771,7 +1771,8 @@ async def test_stream_reader_iter() -> None:
     it = iter([b"line1\n", b"line2\n", b"line3\n"])
     async for raw in await create_stream():
         assert raw == next(it)
-    pytest.raises(StopIteration, next, it)
+    with pytest.raises(StopIteration):
+        next(it)
 
 
 async def test_stream_reader_iter_chunks_no_chunked_encoding() -> None:
