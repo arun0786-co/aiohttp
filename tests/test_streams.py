@@ -1763,7 +1763,8 @@ async def test_stream_reader_iter_any() -> None:
     it = iter([b"line1\nline2\nline3\n"])
     async for raw in (await create_stream()).iter_any():
         assert raw == next(it)
-    pytest.raises(StopIteration, next, it)
+    with pytest.raises(StopIteration):
+        next(it)
 
 
 async def test_stream_reader_iter() -> None:
