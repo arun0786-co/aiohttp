@@ -1779,7 +1779,8 @@ async def test_stream_reader_iter_chunks_no_chunked_encoding() -> None:
     it = iter([b"line1\nline2\nline3\n"])
     async for data, end_of_chunk in (await create_stream()).iter_chunks():
         assert (data, end_of_chunk) == (next(it), False)
-    pytest.raises(StopIteration, next, it)
+    with pytest.raises(StopIteration):
+        next(it)
 
 
 async def test_stream_reader_iter_chunks_chunked_encoding(
@@ -1796,7 +1797,8 @@ async def test_stream_reader_iter_chunks_chunked_encoding(
     it = iter([b"line1\n", b"line2\n", b"line3\n"])
     async for data, end_of_chunk in stream.iter_chunks():
         assert (data, end_of_chunk) == (next(it), True)
-    pytest.raises(StopIteration, next, it)
+    with pytest.raises(StopIteration):
+        next(it)
 
 
 def test_isinstance_check() -> None:
