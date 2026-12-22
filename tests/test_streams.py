@@ -1755,7 +1755,8 @@ async def test_data_queue_items() -> None:
     item_iter = iter(items)
     async for item in buffer:
         assert item is next(item_iter, None)
-    pytest.raises(StopIteration, next, item_iter)
+    with pytest.raises(StopIteration):
+        next(item_iter)
 
 
 async def test_stream_reader_iter_any() -> None:
