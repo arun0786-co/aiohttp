@@ -1709,7 +1709,8 @@ async def test_stream_reader_lines() -> None:
     line_iter = iter(DATA.splitlines(keepends=True))
     async for line in await create_stream():
         assert line == next(line_iter, None)
-    pytest.raises(StopIteration, next, line_iter)
+    with pytest.raises(StopIteration):
+        next(line_iter)
 
 
 async def test_stream_reader_chunks_complete() -> None:
