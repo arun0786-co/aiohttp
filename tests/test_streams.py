@@ -1728,7 +1728,8 @@ async def test_stream_reader_chunks_incomplete() -> None:
     chunk_iter = chunkify(DATA, 8)
     async for data in (await create_stream()).iter_chunked(8):
         assert data == next(chunk_iter, None)
-    pytest.raises(StopIteration, next, chunk_iter)
+    with pytest.raises(StopIteration):
+        next(chunk_iter)
 
 
 async def test_data_queue_empty() -> None:
