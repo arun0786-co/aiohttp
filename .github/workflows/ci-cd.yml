@@ -344,7 +344,7 @@ jobs:
       run: pytest -m dev_mode --cov-append --cov-report=xml --numprocesses=0
       shell: bash
     - name: Upload coverage
-      uses: codecov/codecov-action@v7
+      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
       with:
         files: ./coverage.xml
         flags: >-
