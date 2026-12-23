@@ -455,7 +455,7 @@ jobs:
     timeout-minutes: 15
     steps:
     - name: Retrieve the sdist and unpack it into the workspace
-      uses: re-actors/checkout-python-sdist@release/v3
+      uses: re-actors/checkout-python-sdist@b129ca9a0849134511cced3dcc0b0cfe6e09ebfb # release/v3
       with:
         source-tarball-name: >-
           ${{ needs.build-pure-python-dists.outputs.sdist-filename }}
